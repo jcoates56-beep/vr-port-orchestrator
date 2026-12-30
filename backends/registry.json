@@ -1,0 +1,43 @@
+{
+  "lepton": {
+    "type": "android_apk_container",
+    "launch_mode": "--vr",
+    "stereo_strategy": "native_openxr",
+    "output_key": "openxr_lepton_shim",
+    "notes": "Wraps Quest/Android OpenXR APKs for Steam Frame standalone via Lepton"
+  },
+  "unreal": {
+    "type": "engine_injector",
+    "engine_range": "UE 4.8-5.6",
+    "stereo_strategy": "synchronized_sequential_or_native",
+    "output_key": "openxr_steamvr",
+    "notes": "UEVR-style injection; avoids unsynchronized alternate-eye rendering"
+  },
+  "unity": {
+    "type": "plugin_loader",
+    "loaders": [
+      "BepInEx",
+      "MelonLoader"
+    ],
+    "stereo_strategy": "native_camera_rig",
+    "output_key": "openxr_steamvr",
+    "notes": "Injects OpenXR camera and input plugin into UnityPlayer/GameAssembly"
+  },
+  "legacy_d3d11": {
+    "type": "api_hook_template",
+    "hooks": [
+      "MinHook",
+      "IDXGISwapChain::Present",
+      "eventPlayerCalcView"
+    ],
+    "stereo_strategy": "aer_or_swapchain_fallback",
+    "output_key": "openxr_steamvr",
+    "notes": "Based on BioVRDev/Bioshock-Remastered-VR 3-layer C++ architecture"
+  },
+  "native_vr": {
+    "type": "passthrough_runtime",
+    "stereo_strategy": "native_openxr",
+    "output_key": "openxr_steamvr",
+    "notes": "Direct OpenXR/SteamVR runtime target without extra VR mod injection"
+  }
+}

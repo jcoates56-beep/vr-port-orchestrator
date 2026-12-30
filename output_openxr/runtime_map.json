@@ -1,0 +1,14 @@
+{
+  "openxr_steamvr": {
+    "target_runtime": "SteamVR/OpenXR",
+    "proton_bridge": "C:\\openxr\\wineopenxr64.json",
+    "expected_min_api": "1.0",
+    "frame_pacing_mode": "predictedDisplayPeriod"
+  },
+  "openxr_lepton_shim": {
+    "target_runtime": "Lepton OpenXR",
+    "vendor_runtime_path": "/vendor/etc/openxr/1/active_runtime.json",
+    "api_shim": "1.1_to_1.0",
+    "strip_unsupported_extensions": true
+  }
+}

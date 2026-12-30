@@ -1,0 +1,14 @@
+{
+  "app_id": "409720",
+  "name": "BioShock 2 Remastered",
+  "engine": "Vengeance (UE2.5 32-bit)",
+  "backend": "legacy_d3d11",
+  "output": "openxr_steamvr",
+  "known_issues": [
+    "SteamVR/OpenXR 2.19.5 reports xr=VISIBLE/neverFocused via wineopenxr64.json",
+    "Scene-load stalls (5-10s) skew alternate-eye ring buffer causing interlocking ghosting"
+  ],
+  "config_dir": "~/.local/share/Steam/steamapps/compatdata/409720/pfx/drive_c/users/steamuser/AppData/Local/BioshockVR/bs2",
+  "override_files": ["command.txt", "vrpreset.ini", "hands.ini", "weapons.ini"],
+  "upstream_issue": "https://github.com/VR-Stereo-Hub/bioshock-trilogy-vr/issues/109"
+}
