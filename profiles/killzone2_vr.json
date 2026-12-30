@@ -1,0 +1,17 @@
+{
+  "app_id": "k2xpc_local",
+  "name": "Killzone 2 VR (K2XPC)",
+  "engine": "Custom PS3 Recomp (x86-64 / Vulkan)",
+  "backend": "native_vr",
+  "output": "openxr_steamvr",
+  "repo_url": "https://github.com/jcoates56-beep/killzone2-vr.git",
+  "local_repo": "~/killzone2-vr",
+  "known_issues": [
+    "Currently at mono-to-quad baseline in runtime/src/gpu/vk.cpp (blitting b.present.src->i to every layer)",
+    "runtime/src/gpu/state.cpp has xr_apply_vu_eye_offset v[0] -= delta[0] commented out and emit_right_eye = false",
+    "K2XPC x86-64 binary requires AVX2; standalone Steam Frame (ARM64) requires FEX translation or native ARM64 build"
+  ],
+  "config_dir": "~/killzone2-vr",
+  "override_files": ["XR_HANDOFF.md", "runtime/src/gpu/state.cpp", "runtime/src/gpu/vk.cpp"],
+  "upstream_issue": "https://github.com/jcoates56-beep/killzone2-vr"
+}
